@@ -142,7 +142,12 @@ export function ChatPanel({
             <ChevronDown size={16} />
           </Button>
         )}
-
+        {messages.length === 0 && (
+          <div className="mb-2 flex items-center justify-center gap-2">
+            <ModelSelector models={models || []} />
+            <SearchModeToggle />
+          </div>
+        )}
         <div className="relative flex flex-col w-full gap-2 bg-muted rounded-3xl border border-input">
           <Textarea
             ref={inputRef}
@@ -184,8 +189,12 @@ export function ChatPanel({
           {/* Bottom menu area */}
           <div className="flex items-center justify-between p-3">
             <div className="flex items-center gap-2">
-              <ModelSelector models={models || []} />
-              <SearchModeToggle />
+              {messages.length > 0 && (
+                <>
+                  <ModelSelector models={models || []} />
+                  <SearchModeToggle />
+                </>
+              )}
             </div>
             <div className="flex items-center gap-2">
               {messages.length > 0 && (
